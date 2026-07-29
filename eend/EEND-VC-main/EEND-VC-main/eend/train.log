@@ -1,0 +1,46 @@
+# train.py -c conf/train.yaml data/simu/data/train_clean_5_ns3_beta2_500 data/simu/data/dev_clean_2_ns3_beta2_500 exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train 
+# Started at 2024年 09月 30日 星期一 21:29:39 CST
+#
+namespace(config=[<yamlargparse.Path object at 0x77a4b9116380>], train_data_dir='data/simu/data/train_clean_5_ns3_beta2_500', valid_data_dir='data/simu/data/dev_clean_2_ns3_beta2_500', model_save_dir='exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train', initmodel='', spkv_lab='', spk_loss_ratio=0.03, spkv_dim=256, max_epochs=10, input_transform='logmel23_mn', lr=0.001, optimizer='noam', num_speakers=3, gradclip=5, chunk_size=150, batchsize=32, num_workers=1, hidden_size=256, context_size=7, subsampling=10, frame_size=200, frame_shift=80, sampling_rate=8000, noam_scale=1.0, noam_warmup_steps=25000.0, transformer_encoder_n_heads=8, transformer_encoder_n_layers=6, transformer_encoder_dropout=0.1, seed=777, feature_nj=100, batchsize_per_gpu=16, test_run=0)
+GPU device [1] is used
+9000  chunks
+n_chunks : 18
+max_num_per_dir : 1
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/00/featlab_00000000.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/01/featlab_00000001.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/02/featlab_00000002.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/03/featlab_00000003.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/04/featlab_00000004.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/05/featlab_00000005.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/06/featlab_00000006.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/07/featlab_00000007.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/08/featlab_00000008.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/09/featlab_00000009.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/10/featlab_00000010.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/11/featlab_00000011.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/12/featlab_00000012.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/13/featlab_00000013.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/14/featlab_00000014.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/15/featlab_00000015.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/16/featlab_00000016.npy
+exp/diarize/model/train_clean_5_ns3_beta2_500.dev_clean_2_ns3_beta2_500.train/data/17/featlab_00000017.npy
+Finished!
+9000  chunks
+6409  chunks
+256
+Traceback (most recent call last):
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/egs/mini_librispeech/v1/../../../eend/bin/train.py", line 82, in <module>
+    train(args)
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/eend/pytorch_backend/train.py", line 138, in train
+    net = TransformerDiarization(
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/eend/pytorch_backend/models_RAMi.py", line 213, in __init__
+    self.enc = nn.ModuleList([DRAMiTransformerBlock(n_units, n_heads) for _ in range(n_layers)])
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/eend/pytorch_backend/models_RAMi.py", line 213, in <listcomp>
+    self.enc = nn.ModuleList([DRAMiTransformerBlock(n_units, n_heads) for _ in range(n_layers)])
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/eend/pytorch_backend/models_RAMi.py", line 187, in __init__
+    self.attn = WindowSelfAttention(dim, num_heads, window_size=8,dropout=0.1)
+  File "/home/nono/kaldi/egs/eend/EEND-VC-main/EEND-VC-main/eend/pytorch_backend/models_RAMi.py", line 175, in __init__
+    self.attn = nn.MultiheadAttention(dim, num_heads,head_dim,dropout=dropout)
+TypeError: MultiheadAttention.__init__() got multiple values for argument 'dropout'
+# Accounting: time=106 threads=1
+# Ended (code 1) at 2024年 09月 30日 星期一 21:31:25 CST, elapsed time 106 seconds
